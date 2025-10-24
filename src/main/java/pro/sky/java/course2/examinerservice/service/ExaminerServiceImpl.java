@@ -8,10 +8,10 @@ import java.util.*;
 
 @Service
 public class ExaminerServiceImpl implements ExaminerService {
-    private final JavaQuestionService javaQuestionService;
+    private final QuestionService questionService;
 
-    public ExaminerServiceImpl(JavaQuestionService javaQuestionService) {
-        this.javaQuestionService = javaQuestionService;
+    public ExaminerServiceImpl(QuestionService questionService) {
+        this.questionService = questionService;
     }
 
     @Override
@@ -38,7 +38,7 @@ public class ExaminerServiceImpl implements ExaminerService {
 
     @Override
     public Collection<Question> getAllQuestions() {
-        return javaQuestionService.getAll();
+        return questionService.getAll();
     }
 
 }
