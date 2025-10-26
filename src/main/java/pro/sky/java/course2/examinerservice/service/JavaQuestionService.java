@@ -1,7 +1,5 @@
 package pro.sky.java.course2.examinerservice.service;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import pro.sky.java.course2.examinerservice.domain.Question;
 
@@ -29,12 +27,12 @@ public class JavaQuestionService implements QuestionService{
         questions.add(question);
     }
 
-    public ResponseEntity<String> remove(Question question) {
+    public String remove(Question question) {
         if (questions.contains(question)) {
             questions.remove(question);
-            return new ResponseEntity<>("Вопрос успешно удалён!", HttpStatus.OK);
+            return "Вопрос успешно удалён!";
         } else {
-            return new ResponseEntity<>("Такого вопроса нет!",HttpStatus.BAD_REQUEST);
+            return "Такого вопроса нет!";
         }
     }
 
@@ -58,7 +56,6 @@ public class JavaQuestionService implements QuestionService{
     public Question getRandomQuestion() {
         Random random = new Random();
         int randomNumber = random.nextInt(questions.size());
-        Collection<Question> auxSet = new HashSet<>();
         List<Question> currentQuestions = new ArrayList<>(questions);
         return currentQuestions.get(randomNumber);
     }

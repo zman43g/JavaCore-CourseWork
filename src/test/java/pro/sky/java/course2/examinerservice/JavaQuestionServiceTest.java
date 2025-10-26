@@ -36,14 +36,14 @@ public class JavaQuestionServiceTest {
     public void JavaQuestionServiceRemoveQuestionWhenNoSuchQuestion() {
 
         String result = javaQuestionService.remove(someQuestion());
-        Assertions.assertEquals("Такого вопроса нет", result);
+        Assertions.assertEquals("Такого вопроса нет!", result);
     }
 
     @Test
     public void JavaQuestionServiceRemoveQuestionWhenQuestionExists() {
         when(questions.contains(someQuestion())).thenReturn(true);
         String result = javaQuestionService.remove(someQuestion());
-        Assertions.assertEquals("Выполнено", result);
+        Assertions.assertEquals("Вопрос успешно удалён!", result);
     }
 
 
